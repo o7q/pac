@@ -3,7 +3,6 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-#include "print.h"
 #include "process.h"
 #include "utils.h"
 #include "version.h"
