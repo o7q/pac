@@ -33,7 +33,6 @@ static int start_package_operation(char **packages, int package_count, const cha
 {
     if (package_count <= 0)
     {
-        print_invalid_options();
         return 1;
     }
 
@@ -57,14 +56,26 @@ static int start_package_operation(char **packages, int package_count, const cha
 
 int operation_install(char **packages, int package_count)
 {
-    return start_package_operation(packages, package_count, "-S");
+    int result = start_package_operation(packages, package_count, "-S");
+    if (result)
+    {
+        printf("Invalid packages or options were provided, please use the following syntax:\npac i "
+               "<package(s)>");
+    }
+    return result;
 }
 
 int operation_update() { return start_system("yay"); }
 
 int operation_remove(char **packages, int package_count)
 {
-    return start_package_operation(packages, package_count, "-Rs");
+    int result = start_package_operation(packages, package_count, "-Rs");
+    if (result)
+    {
+        printf("Invalid packages or options were provided, please use the following syntax:\npac r "
+               "<package(s)>");
+    }
+    return result;
 }
 
 int operation_remove_unused() { return start_system("yay -Rs $(yay -Qdtq)"); }
