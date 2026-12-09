@@ -1,6 +1,6 @@
 use std::{env, process::Command};
 
-static VERSION: &str = "v1.0.2";
+static VERSION: &str = "v1.0.3";
 
 fn print_invalid_options() {
     println!("Invalid options were provided, please use the following syntax:");
@@ -78,7 +78,7 @@ fn operation_remove(packages: &[String]) {
 }
 
 fn operation_remove_unused() {
-    let output = run_capture_output("yay", &["-Qmq"]);
+    let output = run_capture_output("yay", &["-Qdtq"]);
     let names: Vec<String> = output.lines().map(str::to_owned).collect();
 
     if names.len() == 0 {
