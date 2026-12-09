@@ -5,7 +5,7 @@ static VERSION: &str = "v1.0.1";
 fn print_invalid_options() {
     println!("Invalid options were provided, please use the following syntax:");
     println!("   pac [command] <argument(s)>");
-    println!("Or type \"pac help\"");
+    println!("Or type \"pac help\" for help");
 }
 
 fn print_help() {
