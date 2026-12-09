@@ -1,11 +1,15 @@
 use std::{env, process::Command};
 
-static VERSION: &str = "v1.0.1";
+static VERSION: &str = "v1.0.2";
 
 fn print_invalid_options() {
     println!("Invalid options were provided, please use the following syntax:");
     println!("   pac [command] <argument(s)>");
     println!("Or type \"pac help\" for help");
+}
+
+fn print_no_packages_specified() {
+    println!("No packages were specified!");
 }
 
 fn print_help() {
@@ -44,6 +48,11 @@ fn operation_list_user() {
 }
 
 fn operation_install(packages: &[String]) {
+    if packages.len() == 0 {
+        print_no_packages_specified();
+        return;
+    }
+
     let mut args = vec!["-S"];
     for package in packages {
         args.push(package);
@@ -56,6 +65,11 @@ fn operation_update() {
 }
 
 fn operation_remove(packages: &[String]) {
+    if packages.len() == 0 {
+        print_no_packages_specified();
+        return;
+    }
+
     let mut args = vec!["-Rs"];
     for package in packages {
         args.push(package);
@@ -64,9 +78,15 @@ fn operation_remove(packages: &[String]) {
 }
 
 fn operation_remove_unused() {
-    let output = run_capture_output("yay", &["-Qdtq"]);
-    let names: Vec<String> = output.split('\n').map(str::to_owned).collect();
-    operation_remove(&names[..names.len() - 1]);
+    let output = run_capture_output("yay", &["-Qmq"]);
+    let names: Vec<String> = output.lines().map(str::to_owned).collect();
+
+    if names.len() == 0 {
+        println!("No unused packages were found!");
+        return;
+    }
+
+    operation_remove(&names);
 }
 
 fn main() {
